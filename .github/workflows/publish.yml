@@ -1,0 +1,23 @@
+name: Publish to Packagist
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+
+jobs:
+  tag-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Validate composer.json
+        run: composer validate --strict
+      
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+      
+      - name: Tag notification
+        run: |
+          echo "✅ Release tagged. Packagist will auto-update if webhook is configured."
+          echo "Visit: https://packagist.org/packages/agentbill/sdk"
