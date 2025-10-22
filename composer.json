@@ -1,5 +1,5 @@
 {
-    "name": "agentbill/sdk",
+    "name": "agentbill/php-sdk",
     "description": "OpenTelemetry-based SDK for tracking AI agent usage and billing",
     "type": "library",
     "license": "MIT",
